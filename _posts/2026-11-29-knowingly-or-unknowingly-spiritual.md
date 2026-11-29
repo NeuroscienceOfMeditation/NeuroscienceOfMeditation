@@ -1,7 +1,7 @@
 ---
 title: "Are We Knowingly Spiritual, or Unknowingly?"
 description: "I have read the Vedas, the Puranas and the Brahma Sutras and not found a satisfying answer to what mysticism actually is. So I tried to work it out from first principles, and checked two things I had been repeating."
-date: 2026-11-29 17:12:00 +0530
+date: 2026-11-29 17:40:00 +0530
 pillar: Philosophy
 cover: light
 sources: 6
