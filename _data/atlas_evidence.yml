@@ -15,8 +15,8 @@
 # grade: E established · V converging · P preliminary · H hypothesis requiring testing ·
 #        C contradictory or unresolved
 
-version: "4.1"
-updated: "2026-11-28"
+version: "4.2"
+updated: "2026-12-05"
 
 scale:
   - { key: E, name: "Established", note: "Replicated across methods and groups; textbook physiology or anatomy." }
@@ -114,6 +114,10 @@ refs:
     label: "Hathaway & Coleman 2026, Respiratory phase orchestrates human olfactory cortical dynamics, scalp EEG in 17 healthy adults during natural breathing (PNAS)"
     url: "https://doi.org/10.1073/pnas.2619920123"
     date: "2026-11-06"
+  callara2026:
+    label: "Callara et al. 2026, central and autonomic signatures of concentrative and analytical meditation, EEG, ECG, skin conductance and respiration in 35 Tibetan monks (Scientific Reports)"
+    url: "https://doi.org/10.1038/s41598-026-65426-3"
+    date: "2026-08-29"
 
 records:
   - id: breath-rhythm-global
@@ -270,12 +274,13 @@ records:
     condition: meditation
     timescale: state
     meditation: "yes"
-    method: "Review of physiological studies; open heart-rate data"
+    method: "Review of physiological studies; EEG, heart-rate variability, skin conductance and respiration in 35 expert meditators; open heart-rate data"
     grade: P
-    refs: [ansreview2025, peng1999]
+    refs: [ansreview2025, callara2026, peng1999]
     open_question: "Which features of a practice (breathing rate, effort, posture, attention) push the system which way?"
     history:
       - { version: "4.0", date: "2026-11-24", change: "Added. The review is still a preprint, so the grade stays Preliminary until it is peer-reviewed." }
+      - { version: "4.2", date: "2026-12-05", change: "Added Callara et al. 2026 (Scientific Reports), the first peer-reviewed study behind this record: in 35 Tibetan monks, heart-rate variability rose (a parasympathetic sign) while skin conductance rose steadily (a sympathetic sign) across a 45-minute session, and breathing slowed. One group, no non-meditating controls and a fixed order of practices, so the grade stays Preliminary." }
 
   - id: state-vs-trait
     title: "Passing states versus lasting change"
@@ -353,6 +358,10 @@ transitions:
     unknown: "How much practice, of what kind, is needed before a state becomes a trait."
 
 changelog:
+  - version: "4.2"
+    date: "2026-12-05"
+    changes:
+      - "Research watch: added Callara et al. 2026 (Scientific Reports) to 'Meditation is not simply parasympathetic'. No grade changes."
   - version: "4.1"
     date: "2026-11-28"
     changes:
