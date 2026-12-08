@@ -17,6 +17,10 @@ My answer is that I do not know. I think it would be dishonest to pretend otherw
 
 But "I don't know" is a place to start, not a place to stop. So let me take the question apart.
 
+<figure style="margin:32px 0">
+<img src="/img/himalayan-lake.webp" alt="A woman in a blue jacket and backpack takes a selfie on the stony shore of a clear glacial lake, with snow-covered slopes and a rocky peak under a deep blue sky behind her." width="1200" height="1599" style="width:100%;max-width:480px;height:auto;border-radius:14px;display:block;margin:0 auto">
+</figure>
+
 ## In brief
 
 Nature did not wait for our explanations. Physics is a description we built afterwards, and every good description so far has opened new questions.
