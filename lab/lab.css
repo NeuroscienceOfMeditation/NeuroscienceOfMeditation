@@ -58,3 +58,42 @@
 .lab-legend span:nth-child(2){text-align:left}.lab-legend span:nth-child(4){text-align:right}
 .lab-cards{margin-top:28px}
 @media (max-width:900px){.lab-maps{grid-template-columns:1fr 1fr}}
+/* Focus cost calculator (#focus-cost) */
+.hv-g-C i{background:#B8432F}
+.dc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;margin-top:26px;align-items:start}
+.dc-f{padding:12px 0;border-top:1px solid var(--line)}
+.dc-f:first-child{border-top:0;padding-top:2px}
+.dc-f label{display:block;font:600 15px var(--sans);color:var(--forest-ink)}
+.dc-f small{display:block;font-size:13px;color:var(--ink-60);margin-top:2px}
+.dc-pair{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:12px;align-items:center;margin-top:6px}
+.dc-pair input[type=range]{width:100%;height:44px;accent-color:var(--med);cursor:pointer}
+.dc-pair input[type=number]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:600 16px var(--sans);text-align:right;font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink)}
+.dc-pair input:focus-visible,.dc-how summary:focus-visible,.dc-more summary:focus-visible{outline:2px solid var(--med);outline-offset:2px}
+.dc-more{margin-top:8px}
+.dc-more summary,.dc-how summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 14px var(--sans);color:var(--forest-ink)}
+.dc-hero{background:var(--forest);color:var(--paper);border-radius:18px;padding:22px 24px}
+.dc-hero p{margin:0!important}
+.dc-k{font:600 14px var(--sans);opacity:.8}
+.dc-big{font:700 clamp(40px,6.4vw,68px)/1.05 var(--serif);color:var(--neon);margin:8px 0 6px!important;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dc-sub{font:600 16px var(--sans)}
+.dc-sub span{opacity:.75;font-weight:500}
+.dc-rows{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:4px 18px}
+.dc-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.dc-row:first-child{border-top:0}
+.dc-row span{color:var(--ink-60);font-size:15px}
+.dc-row b{font:700 20px var(--sans);color:var(--forest-ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dc-day{margin-top:14px}
+.dc-bar{display:flex;height:18px;border-radius:99px;overflow:hidden;background:var(--cream)}
+.dc-bar i{display:block;height:100%}
+.dc-bar .dc-ph{background:var(--med)}.dc-bar .dc-rf{background:#E9A27A}.dc-bar .dc-ok{background:var(--sage)}
+.dc-how{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 18px 10px}
+.dc-how ol{margin:6px 0 10px;padding-left:20px;line-height:1.7}
+.dc-cards{margin-top:26px}
+.dc-cards .hv-claim{margin-bottom:6px}
+.dc-gap{margin-top:16px!important}
+.dc-plan{margin-top:24px}
+.dc-planrange input{width:min(320px,100%)}
+.dc-plantext{font:600 17px/1.5 var(--sans);color:var(--forest-ink);margin:10px 0 4px!important}
+.dc-plantext b{color:var(--med)}
+@media (max-width:900px){.dc-grid{grid-template-columns:1fr}.dc-out{order:-1}.dc-pair{grid-template-columns:minmax(0,1fr) 110px}}
+.lab-dc .hv-small a{color:var(--forest-ink);font-weight:600}

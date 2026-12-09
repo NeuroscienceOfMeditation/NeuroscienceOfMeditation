@@ -22,7 +22,7 @@ description: "Look at real heartbeat recordings from people before and during me
     <h1 class="hv-h1">Real recordings from meditators. Look for yourself.</h1>
     <p class="lede hv-lede">Most articles tell you what a study found. Here you can open the actual data behind two: the beat-by-beat heart rate of 12 meditators, and the brain waves of 24 meditators in the moments before they noticed their mind had wandered.</p>
     <nav class="hv-toc" aria-label="On this page">
-      <a href="#person">Heart: one meditator</a><a href="#rhythm">The hidden rhythm</a><a href="#everyone">Everyone</a><a href="#means">What it means</a><a href="#brain">Brain: mind wandering</a><a href="#brain-waves">Brain waves</a><a href="#data">About the data</a>
+      <a href="#person">Heart: one meditator</a><a href="#rhythm">The hidden rhythm</a><a href="#everyone">Everyone</a><a href="#means">What it means</a><a href="#brain">Brain: mind wandering</a><a href="#brain-waves">Brain waves</a><a href="#data">About the data</a><a href="#focus-cost">Your focus cost</a>
     </nav>
   </div>
 </section>
@@ -197,11 +197,80 @@ description: "Look at real heartbeat recordings from people before and during me
   </div>
 </section>
 
+<section class="sec hv-sec hv-alt lab-dc" id="focus-cost">
+  <div class="wrap">
+    <p class="lab-kicker">Try it on yourself · Your numbers</p>
+    <h2>What is distraction costing you?</h2>
+    <p class="hv-intro">Open your phone's screen-time report and look at two numbers for your working hours: how many times you picked the phone up, and how many minutes you spent on it for things other than work. Put them in below. Everything is worked out in your browser; nothing is sent anywhere.</p>
+
+    <div class="dc-grid">
+      <div class="lab-panel lab-panel-flat dc-in" data-dc-inputs></div>
+
+      <div class="dc-out" aria-live="polite">
+        <div class="dc-hero">
+          <p class="dc-k">Lost to distraction every year</p>
+          <p class="dc-big" data-dc="year">—</p>
+          <p class="dc-sub" data-dc="pct"></p>
+        </div>
+        <div class="dc-rows" data-dc="rows"></div>
+        <div class="dc-day" aria-hidden="true"><div class="dc-bar" data-dc="bar"></div><p class="hv-small" data-dc="barnote"></p></div>
+      </div>
+    </div>
+
+    <details class="dc-how">
+      <summary>How this is calculated</summary>
+      <ol>
+        <li><b>Your hour is worth</b> = yearly salary ÷ (working days × work hours a day).</li>
+        <li><b>Minutes lost a day</b> = minutes on your phone + (pickups × minutes to refocus after each). It can never be more than your whole workday.</li>
+        <li><b>Money lost a day</b> = minutes lost ÷ 60 × your hourly worth. <b>A year</b> = that × working days.</li>
+        <li><b>Waking life lost</b> = hours lost a year × years ahead ÷ (waking hours a day × 365).</li>
+        <li><b>Average focus stretch</b> = your workday in minutes ÷ (pickups + 1): how long you work, on average, between one pickup and the next.</li>
+      </ol>
+      <p class="hv-small">The refocus time is an assumption, which is why you can change it. Lab studies measure the delay in getting back to a task in seconds; field studies of office workers found interrupted work was picked up again after about 23 minutes on average, but people did other work in between, so that is not all lost time. We start at 1 minute. Treat every rupee here as an estimate to think with, not a measurement.</p>
+      <div class="hv-claim"><span class="hv-g hv-g-X"><i></i>How sure is the refocus cost? <b>Not shown</b></span><span class="hv-why">no study gives one number per phone pickup</span>
+        <a href="https://doi.org/10.1145/1357054.1357072" target="_blank" rel="noopener">Mark, Gudith &amp; Klocke 2008, CHI: interrupted people worked faster but reported more stress ↗</a></div>
+    </details>
+
+    <div class="hv-cards lab-cards dc-cards">
+      <article class="hv-card">
+        <h3>How many neurons did it affect?</h3>
+        <p>No one can tell you that, and this page won't make up a number. No study counts neurons lost or damaged by phone use, and nothing in your screen-time report could measure it.</p>
+        <p>What has been measured is weaker: in one brain-scan study of 75 adults, people who used several media at once more often had <b>lower grey-matter density in the anterior cingulate cortex</b>, a region that helps notice conflict and hold attention. It was a single scan, so it can't say whether media use changed the brain or whether people with that brain are drawn to multitasking.</p>
+        <div class="hv-claim"><span class="hv-g hv-g-S"><i></i><b>Suggestive</b></span><span class="hv-why">75 people, one scan, link not cause</span>
+          <a href="https://doi.org/10.1371/journal.pone.0106698" target="_blank" rel="noopener">Loh &amp; Kanai 2014, PLoS ONE ↗</a></div>
+      </article>
+      <article class="hv-card">
+        <h3>The mind wanders without the phone too</h3>
+        <p>Phones are one source of distraction. In a study that pinged people at random through the day, their minds were elsewhere in <b>46.9%</b> of samples, and they were less happy when they were. For your waking hours that would be about <b data-dc="mw">7.5 hours</b> a day, as an average across people, not a measure of you.</p>
+        <div class="hv-claim"><span class="hv-g hv-g-S"><i></i><b>Suggestive</b></span><span class="hv-why">large sample, self-reports, one study</span>
+          <a href="https://doi.org/10.1126/science.1192439" target="_blank" rel="noopener">Killingsworth &amp; Gilbert 2010, Science ↗</a></div>
+      </article>
+      <article class="hv-card">
+        <h3>Can meditation build it back?</h3>
+        <p><b>Attention, probably a little.</b> Students given two weeks of mindfulness classes had less mind wandering and better reading and working-memory scores than a nutrition-class group. Experts in the brain study above also wandered less.</p>
+        <div class="hv-claim"><span class="hv-g hv-g-S"><i></i><b>Suggestive</b></span><span class="hv-why">48 students, two weeks, one study</span>
+          <a href="https://doi.org/10.1177/0956797612459659" target="_blank" rel="noopener">Mrazek et al. 2013, Psychological Science ↗</a></div>
+        <p class="dc-gap"><b>Brain tissue, not shown.</b> The claim that eight weeks of meditation regrows grey matter came from small studies. The largest controlled test, 218 adults, found no structural change compared with other programmes.</p>
+        <div class="hv-claim"><span class="hv-g hv-g-C"><i></i><b>Contradicted</b></span><span class="hv-why">for "8 weeks changes brain structure"</span>
+          <a href="https://doi.org/10.1126/sciadv.abk3316" target="_blank" rel="noopener">Kral et al. 2022, Science Advances ↗</a></div>
+      </article>
+    </div>
+
+    <div class="lab-panel dc-plan">
+      <div class="lab-panel-h"><h3>Your focus plan</h3><p class="hv-small">Your own target, not a study's promise.</p></div>
+      <label class="lab-range dc-planrange">Cut distractions by <output data-dc="cutout">50%</output><input type="range" min="0" max="100" step="5" value="50" data-dc-cut aria-label="How much to cut distractions by"></label>
+      <p class="dc-plantext" data-dc="plan"></p>
+      <p class="hv-small">A daily sit that trains noticing when attention has slipped is one way to practise this; the <a href="#brain">brain study above</a> shows what that noticing looks like. Turning off notifications and keeping the phone in another room are the other half.</p>
+    </div>
+  </div>
+</section>
+
 </main>
 
 {% include footer.html %}
 <script>window.LAB_BASE = "{{ '/lab/data/' | relative_url }}";</script>
 <script src="{{ '/lab/lab.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/lab/eeg.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/lab/focus-cost.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>
