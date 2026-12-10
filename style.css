@@ -1354,3 +1354,21 @@ footer p{font-size:13px;line-height:1.7;margin:0 0 18px;max-width:34ch}
 /* Book covers drawn from an image (catalog.yml: cover_image) */
 .book .cov .cov-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .bk-cover-img{display:block;width:100%;height:auto;border-radius:4px 10px 10px 4px;box-shadow:inset 8px 0 0 rgba(0,0,0,.18),0 24px 50px rgba(11,31,22,.28);transform:rotateY(-8deg)}
+
+/* ===== Recent swara checks and orders (swara-toast.js) ===== */
+.swt{--swt-c:#C2611F;position:fixed;left:20px;bottom:20px;z-index:999;display:flex;align-items:flex-start;gap:12px;width:300px;max-width:calc(100vw - 96px);box-sizing:border-box;padding:12px 34px 12px 14px;background:#FBF7EC;border:1px solid rgba(20,24,15,.1);border-left:4px solid var(--swt-c);border-radius:14px;box-shadow:0 12px 32px rgba(20,24,15,.16);font-family:var(--sans);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .35s ease,transform .35s ease,visibility .35s}
+.swt.is-on{opacity:1;visibility:visible;transform:none}
+.swt-dot{flex:none;width:10px;height:10px;margin-top:5px;border-radius:50%;background:var(--swt-c);box-shadow:0 0 0 4px color-mix(in srgb,var(--swt-c) 18%,transparent)}
+.swt-body{min-width:0}
+.swt p{margin:0}
+.swt-who{font:600 13.5px/1.35 var(--sans);color:#1B4332}
+.swt-side{margin-top:2px !important;font:italic 500 14px/1.4 var(--serif);color:#5a3415}
+.swt-side span{font-style:normal;color:#8a6a4f;font-size:12.5px}
+.swt-when{margin-top:4px !important;font-size:11.5px;color:#8a6a4f;letter-spacing:.02em}
+.swt-x{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:#8a6a4f;font-size:17px;line-height:24px;padding:0;cursor:pointer}
+.swt-x:hover,.swt-x:focus-visible{background:rgba(194,97,31,.12);color:#1B4332}
+@media (max-width:640px){
+  .swt{left:12px;right:76px;bottom:14px;width:auto;max-width:none;padding:10px 30px 10px 12px}
+  .swt-who{font-size:13px}.swt-side{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.swt{transition:opacity .2s linear;transform:none}}
