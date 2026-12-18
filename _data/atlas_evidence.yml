@@ -15,8 +15,8 @@
 # grade: E established · V converging · P preliminary · H hypothesis requiring testing ·
 #        C contradictory or unresolved
 
-version: "4.2"
-updated: "2026-12-05"
+version: "4.3"
+updated: "2026-12-12"
 
 scale:
   - { key: E, name: "Established", note: "Replicated across methods and groups; textbook physiology or anatomy." }
@@ -118,6 +118,10 @@ refs:
     label: "Callara et al. 2026, central and autonomic signatures of concentrative and analytical meditation, EEG, ECG, skin conductance and respiration in 35 Tibetan monks (Scientific Reports)"
     url: "https://doi.org/10.1038/s41598-026-65426-3"
     date: "2026-08-29"
+  kosikrose2026:
+    label: "Kosik-Rose et al. 2026, Cycle-by-cycle respiration waveforms are coupled with the shape of neural oscillations, stereo-EEG in 16 people with epilepsy during resting nasal breathing (Journal of Neuroscience)"
+    url: "https://doi.org/10.1523/JNEUROSCI.0731-26.2026"
+    date: "2026-09-23"
 
 records:
   - id: breath-rhythm-global
@@ -136,18 +140,19 @@ records:
 
   - id: forebrain-locks-to-breath
     title: "The insula, cingulate, body-sensing cortex and amygdala follow the breath"
-    claim: "In people with electrodes inside the brain, sites in the insula, somatosensory cortex, anterior cingulate and amygdala synchronised with breathing while awake. In sleep the synchrony shifted towards the amygdala and hippocampus. When a ventilator imposed the rhythm, brain activity followed it, which points to breathing driving the brain rather than only accompanying it."
+    claim: "In people with electrodes inside the brain, sites in the insula, somatosensory cortex, anterior cingulate and amygdala synchronised with breathing while awake. In sleep the synchrony shifted towards the amygdala and hippocampus. When a ventilator imposed the rhythm, brain activity followed it, which points to breathing driving the brain rather than only accompanying it. Looking breath by breath, the shape of each breath (how long the inhale rose and the exhale fell, how long the cycle lasted) was mirrored in the shape of the slow brain wave at a small number of sites, including the insula, orbitofrontal cortex, hippocampus and thalamus."
     regions: [3, 4, 7, 10, 9]
     condition: spontaneous_breathing
     timescale: state
     meditation: "no"
-    method: "Intracranial EEG in 9 people with epilepsy; wakefulness, sleep and mechanical ventilation"
+    method: "Intracranial EEG in 9 people with epilepsy; wakefulness, sleep and mechanical ventilation. Stereo-EEG in 16 people with epilepsy at rest, breath-by-breath waveform analysis"
     grade: V
-    refs: [mowla2026, herrero2018, zelano2016]
+    refs: [mowla2026, herrero2018, zelano2016, kosikrose2026]
     open_question: "Electrodes are placed for epilepsy care, so coverage is patchy. Does the same pattern hold across the whole brain, and in healthy people?"
     history:
       - { version: "3.0", date: "2026-11-05", change: "Represented only by Zelano 2016 (amygdala and hippocampus, nasal breathing), graded Preliminary, in the 'How a breath is made' tour." }
       - { version: "4.0", date: "2026-11-24", change: "Mowla 2026 adds insula, cingulate and body-sensing cortex, sleep, and a causal test with a ventilator. Three independent intracranial studies now agree, so the grade rises from Preliminary to Converging." }
+      - { version: "4.3", date: "2026-12-12", change: "Added Kosik-Rose et al. 2026 (Journal of Neuroscience): in 16 people with stereo-EEG, the shape of each individual breath was coupled with the shape of the slow brain wave, so breathing rate alone misses part of the breath–brain relationship. Only 18 of about 1,450 airflow channels (7 people) passed all checks, the chest-belt analysis was inconclusive, some patients were recorded at the same Iowa site by a team that includes Mowla, so the groups may overlap, breathing was passive and no meditation was studied. It adds detail rather than independent confirmation, so the grade stays Converging." }
 
   - id: attention-to-breath
     title: "Attending to the breath changes which areas follow it"
@@ -358,6 +363,10 @@ transitions:
     unknown: "How much practice, of what kind, is needed before a state becomes a trait."
 
 changelog:
+  - version: "4.3"
+    date: "2026-12-12"
+    changes:
+      - "Research watch: added Kosik-Rose et al. 2026 (Journal of Neuroscience) to 'The insula, cingulate, body-sensing cortex and amygdala follow the breath'. No grade changes."
   - version: "4.2"
     date: "2026-12-05"
     changes:
