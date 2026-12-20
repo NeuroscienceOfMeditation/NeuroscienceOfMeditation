@@ -344,8 +344,15 @@ document.addEventListener('click', e => { if (!e.target.closest('.ba-search')) h
 
 
 /* ---------- living atlas: evidence records ---------- */
+function briefHTML(r) {
+  const b = r.brief, row = (h, t, cls) => t ? `<div class="ba-brief-row${cls ? ' ' + cls : ''}"><b>${h}</b><p>${esc(t)}</p></div>` : '';
+  return `<details class="ba-brief"><summary><span>${esc(r.label)}</span><em>Read the brief</em></summary>
+    ${r.design ? `<p class="ba-brief-design">${esc(r.design)}${r.date ? ' · ' + esc(String(r.date).slice(0, 4)) : ''}</p>` : ''}
+    ${row('What they studied', b.studied)}${row('What they found', b.found)}${row('What to consider', b.consider)}${row('Why it matters', b.matters, 'ba-brief-why')}
+    <a href="${esc(r.url)}" target="_blank" rel="noopener">Open the paper ↗</a></details>`;
+}
 function evRefs(keys) {
-  return '<p class="ba-refs">' + (keys || []).map(k => EV.refs[k] ? `<a href="${esc(EV.refs[k].url)}" target="_blank" rel="noopener">${esc(EV.refs[k].label)} ↗</a>` : '').join('') + '</p>';
+  return '<div class="ba-refs">' + (keys || []).map(k => { const r = EV.refs[k]; return !r ? '' : r.brief ? briefHTML(r) : `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)} ↗</a>`; }).join('') + '</div>';
 }
 function recHTML(rec, open) {
   const med = rec.meditation === 'yes' ? 'Meditation studied' : rec.meditation === 'partly' ? 'Meditation-like task' : 'Not a meditation study';
