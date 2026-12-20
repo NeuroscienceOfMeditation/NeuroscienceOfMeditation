@@ -743,7 +743,10 @@ footer p{font-size:13px;line-height:1.7;margin:0 0 18px;max-width:34ch}
 .svm-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
 .svm-svg{width:100%;height:auto;display:block;overflow:visible}
 .svm-l{stroke:var(--line);stroke-width:1.5;transition:stroke .25s,stroke-width .25s}
-.svm-l-t{stroke:rgba(198,161,91,.45);stroke-width:2}
+.svm-l-t{stroke-width:2.5;opacity:.45}
+.svm-t-n{font:700 15px var(--sans);fill:#fff;pointer-events:none}
+.svm-tip rect{fill:var(--forest)}
+.svm-tip-t{font:600 13.5px var(--sans);fill:var(--paper)}
 .svm-l.on{stroke:var(--forest-ink);stroke-width:2.5}
 .svm-c-halo{fill:rgba(198,161,91,.16)}
 .svm-c-core{fill:var(--forest)}
@@ -751,7 +754,7 @@ footer p{font-size:13px;line-height:1.7;margin:0 0 18px;max-width:34ch}
 .svm-breathe{transform-box:fill-box;transform-origin:center;animation:svm-breath 10s ease-in-out infinite}
 @keyframes svm-breath{0%,100%{transform:scale(1)}40%{transform:scale(1.08)}}
 .svm-t-dot{fill:var(--gold)}
-.svm-t-t{font:600 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;fill:#7A5C1E}
+.svm-t-t{font:600 12.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;fill:#7A5C1E}
 .svm-n{cursor:pointer;outline:none}
 .svm-n-ring{fill:transparent;stroke:transparent;stroke-width:2;transition:stroke .2s}
 .svm-n-dot{transition:transform .2s;transform-box:fill-box;transform-origin:center}
@@ -759,10 +762,10 @@ footer p{font-size:13px;line-height:1.7;margin:0 0 18px;max-width:34ch}
 .svm-n-t{font:500 16.5px var(--sans);fill:var(--ink);transition:opacity .2s}
 .svm-n:hover .svm-n-dot,.svm-n:focus-visible .svm-n-dot,.svm-n.on .svm-n-dot{transform:scale(1.15)}
 .svm-n:focus-visible .svm-n-ring,.svm-n.on .svm-n-ring{stroke:var(--forest-ink)}
-.svm-svg.has-sel .svm-n:not(.on) .svm-n-t{opacity:.45}
 .svm-g-E .svm-n-dot{fill:#2E7FA8}.svm-g-S .svm-n-dot{fill:#B08A3E}.svm-g-X .svm-n-dot{fill:#7d8478}
 .svm-g-C .svm-n-dot{fill:#C2611F}.svm-g-T .svm-n-dot{fill:#4D6954}
 .svm-panel{min-height:200px}
+@media (min-width:861px){.svm-map{position:sticky;top:96px}}
 .svm-kicker{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-60);margin:4px 0 10px}
 .svm-qs{display:grid;gap:8px}
 .svm-q{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 15px var(--sans);cursor:pointer}
@@ -788,7 +791,7 @@ footer p{font-size:13px;line-height:1.7;margin:0 0 18px;max-width:34ch}
 .svm-li i{font:700 10.5px/1 var(--sans);font-style:normal;color:#fff;border-radius:5px;padding:4px 6px;flex:none}
 .svm-qs{margin-bottom:16px}
 .svm-back{display:block}
-.svm-narrow .svm-t-t{font-size:12px}
+.svm-narrow .svm-t-t{font-size:21px}.svm-narrow .svm-t-n{font-size:22px}.svm-narrow .svm-n-g{font-size:16px}.svm-narrow .svm-c-t{font-size:26px}
 @media (max-width:860px){.svm-grid{grid-template-columns:1fr;gap:8px}.svm{padding:20px 16px}}
 
 /* Book cover tiles: the morris pattern they reference was never defined, which

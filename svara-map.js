@@ -24,66 +24,73 @@
     return n;
   }
 
-  /* topics sit at fixed angles; claims fan out beyond them */
-  var TOPIC_ANGLE = { body: -150, practice: -20, tradition: 100 };
   var topicKeys = Object.keys(M.topics);
-  var claims = Object.keys(EV).filter(function (k) { return EV[k].topic && EV[k].title; });
+  var claims = Object.keys(EV).filter(function (k) { return EV[k].topic && EV[k].title && M.topics[EV[k].topic]; });
+  var TOPIC_COL = ['#5B7D93', '#7B5EA7', '#9A6B4F', '#5E8A78', '#8C5A7A'];
 
-  var svg = el('svg', { class: 'svm-svg', role: 'group', 'aria-label': 'Evidence map: the breath, three topics and the claims in each' });
-  var nodeByKey = {}, linesByKey = {}, CX, CY;
-  function polar(r, deg) { var a = deg * Math.PI / 180; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; }
+  var svg = el('svg', { class: 'svm-svg', role: 'group', 'aria-label': 'Evidence map: the breath at the centre, topics around it, and a dot for each claim' });
+  var nodeByKey = {}, linesByKey = {}, CX, CY, tipG, tipBg, tipT;
+  function polar(r, deg, x, y) { var a = deg * Math.PI / 180; return [(x == null ? CX : x) + r * Math.cos(a), (y == null ? CY : y) + r * Math.sin(a)]; }
 
-  /* split a label into lines of about n characters */
-  function wrap(t, n) {
-    var out = [], line = '';
-    String(t).split(' ').forEach(function (w) { if ((line + ' ' + w).trim().length > n && line) { out.push(line); line = w; } else line = (line + ' ' + w).trim(); });
-    if (line) out.push(line);
-    return out;
+  function showTip(k) {
+    if (!k) { tipG.setAttribute('visibility', 'hidden'); return; }
+    var n = nodeByKey[k], x = +n.dataset.x, y = +n.dataset.y;
+    tipT.textContent = EV[k].title;
+    tipG.setAttribute('visibility', 'visible');
+    var w = tipT.getComputedTextLength() + 20, W = +svg.dataset.w;
+    var tx = Math.min(Math.max(x - w / 2, 4), W - w - 4), ty = y - 46;
+    if (ty < 4) ty = y + 26;
+    tipBg.setAttribute('x', tx); tipBg.setAttribute('y', ty); tipBg.setAttribute('width', w);
+    tipT.setAttribute('x', tx + 10); tipT.setAttribute('y', ty + 19);
   }
 
-  /* narrow screens get a tighter map without claim labels; the list below names them */
+  /* the layout follows the Breath Research Atlas idea: topics as bubbles round
+     the centre, one dot per claim clustered round its topic; names show on hover */
   function build(narrow) {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var W = narrow ? 420 : 860, H = narrow ? 400 : 480, RT = narrow ? 82 : 120, RC = narrow ? 158 : 205;
-    CX = W / 2; CY = narrow ? 196 : 236;
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var W = 640, H = narrow ? 700 : 520, RT = narrow ? 200 : 175;
+    CX = W / 2; CY = H / 2;
+    svg.dataset.w = W;
     svg.classList.toggle('svm-narrow', narrow);
-    var gLines = el('g', { class: 'svm-lines' }, svg), gNodes = el('g', {}, svg);
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var gLines = el('g', {}, svg), gNodes = el('g', {}, svg);
 
-    /* centre: the breath, swelling at six breaths a minute */
     var centre = el('g', { class: 'svm-centre' + (reduce ? '' : ' svm-breathe') }, gNodes);
     el('circle', { cx: CX, cy: CY, r: 50, class: 'svm-c-halo' }, centre);
     el('circle', { cx: CX, cy: CY, r: 40, class: 'svm-c-core' }, centre);
     el('text', { x: CX, y: CY + 6, 'text-anchor': 'middle', class: 'svm-c-t' }, centre).textContent = 'Svara';
 
-    topicKeys.forEach(function (t) {
-      var ang = TOPIC_ANGLE[t] != null ? TOPIC_ANGLE[t] : 0, tp = polar(RT, ang);
-      el('line', { x1: CX, y1: CY, x2: tp[0], y2: tp[1], class: 'svm-l svm-l-t' }, gLines);
-      var tg = el('g', { class: 'svm-topic' }, gNodes);
-      el('circle', { cx: tp[0], cy: tp[1], r: 9, class: 'svm-t-dot' }, tg);
-      var below = ang > 0 && ang < 180;
-      var lab = el('text', { x: tp[0], y: tp[1] + (below ? 27 : -17), 'text-anchor': 'middle', class: 'svm-t-t' }, tg);
-      lab.textContent = M.topics[t];
-
+    topicKeys.forEach(function (t, ti) {
+      var ang = -90 + ti * 360 / topicKeys.length, col = TOPIC_COL[ti % TOPIC_COL.length];
       var mine = claims.filter(function (k) { return EV[k].topic === t; });
-      var spread = narrow ? 40 : 34, start = ang - spread * (mine.length - 1) / 2;
+      var tp = polar(RT, ang), rb = 20 + mine.length * 2.5;
+      el('line', { x1: CX, y1: CY, x2: tp[0], y2: tp[1], class: 'svm-l-t', stroke: col }, gLines);
+      var tg = el('g', { class: 'svm-topic' }, gNodes);
+      el('circle', { cx: tp[0], cy: tp[1], r: rb + 4, fill: col, opacity: 0.18 }, tg);
+      el('circle', { cx: tp[0], cy: tp[1], r: rb, fill: col }, tg);
+      el('text', { x: tp[0], y: tp[1] + 5, 'text-anchor': 'middle', class: 'svm-t-n' }, tg).textContent = mine.length;
+      var below = Math.sin(ang * Math.PI / 180) > 0.2;
+      el('text', { x: tp[0], y: below ? tp[1] + rb + (narrow ? 80 : 62) : tp[1] - rb - (narrow ? 64 : 50), 'text-anchor': 'middle', class: 'svm-t-t' }, tg).textContent = M.topics[t];
+
+      var rd = rb + (narrow ? 40 : 30), n = mine.length, arc = Math.min(300, 62 * n), start = ang - arc / 2 + (n > 1 ? arc / n / 2 : arc / 2);
       mine.forEach(function (k, i) {
-        var a = start + spread * i, p = polar(RC, a), g = String(EV[k].grade || 'X');
+        var a = n === 1 ? ang : start + i * arc / n, p = polar(rd, a, tp[0], tp[1]), g = String(EV[k].grade || 'X');
         linesByKey[k] = el('line', { x1: tp[0], y1: tp[1], x2: p[0], y2: p[1], class: 'svm-l' }, gLines);
-        var n = el('g', { class: 'svm-n svm-g-' + g, tabindex: '0', role: 'button', 'data-key': k, 'aria-label': EV[k].title + ', ' + (GRADE[g] || g) }, gNodes);
-        el('circle', { cx: p[0], cy: p[1], r: 22, class: 'svm-n-ring' }, n);
-        el('circle', { cx: p[0], cy: p[1], r: 16, class: 'svm-n-dot' }, n);
-        el('text', { x: p[0], y: p[1] + 4.5, 'text-anchor': 'middle', class: 'svm-n-g' }, n).textContent = g;
-        if (!narrow) {
-          var right = p[0] >= CX, lines = wrap(EV[k].title, 20);
-          var tt = el('text', { x: p[0] + (right ? 28 : -28), y: p[1] + 5 - (lines.length - 1) * 9.5, 'text-anchor': right ? 'start' : 'end', class: 'svm-n-t' }, n);
-          lines.forEach(function (l, j) { var ts = el('tspan', { x: p[0] + (right ? 28 : -28), dy: j ? 19 : 0 }, tt); ts.textContent = l; });
-        }
-        n.addEventListener('click', function () { open(k, true); });
-        n.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(k, true); } });
-        nodeByKey[k] = n;
+        var nd = el('g', { class: 'svm-n svm-g-' + g, tabindex: '0', role: 'button', 'data-key': k, 'data-x': p[0], 'data-y': p[1], 'aria-label': EV[k].title + ', ' + (GRADE[g] || g) }, gNodes);
+        el('circle', { cx: p[0], cy: p[1], r: narrow ? 25 : 19, class: 'svm-n-ring' }, nd);
+        el('circle', { cx: p[0], cy: p[1], r: narrow ? 18 : 13, class: 'svm-n-dot' }, nd);
+        el('text', { x: p[0], y: p[1] + (narrow ? 6 : 4.5), 'text-anchor': 'middle', class: 'svm-n-g' }, nd).textContent = g;
+        nd.addEventListener('click', function () { open(k, true); });
+        nd.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(k, true); } });
+        nd.addEventListener('pointerenter', function () { showTip(k); });
+        nd.addEventListener('pointerleave', function () { showTip(current && svg.classList.contains('has-sel') ? current : null); });
+        nd.addEventListener('focus', function () { showTip(k); });
+        nodeByKey[k] = nd;
       });
     });
+    tipG = el('g', { class: 'svm-tip', visibility: 'hidden', 'pointer-events': 'none' }, svg);
+    tipBg = el('rect', { height: 28, rx: 8 }, tipG);
+    tipT = el('text', { class: 'svm-tip-t' }, tipG);
   }
   var mq = matchMedia('(max-width: 860px)');
   build(mq.matches);
@@ -107,7 +114,7 @@
           return '<button type="button" class="svm-li svm-g-' + g + '" data-q="' + esc(k) + '"><i>' + g + '</i>' + esc(EV[k].title) + '</button>';
         }).join('') + '</div>' : '';
       }).join('') +
-      '<p class="svm-key">' + ['E', 'S', 'C', 'T'].filter(function (g) { return counts[g]; }).map(function (g) {
+      '<p class="svm-key">' + ['E', 'S', 'X', 'C', 'T'].filter(function (g) { return counts[g]; }).map(function (g) {
         return '<span class="svm-g-' + g + '"><i>' + g + '</i>' + GRADE[g] + ' · ' + counts[g] + '</span>';
       }).join('') + '</p>';
   }
@@ -139,6 +146,7 @@
       nodeByKey[x].setAttribute('aria-pressed', String(x === k));
     });
     svg.classList.toggle('has-sel', !!k);
+    showTip(k);
     if (k) current = k;
     panel.innerHTML = k ? briefHTML(k) : startHTML();
     bind();

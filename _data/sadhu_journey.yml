@@ -33,14 +33,17 @@ guide_moods:
 #   linked studies and the note already say.
 evidence_map:
   title: "Swami Neurananda's evidence map"
-  lede: "Seven things the Swara Yoga texts teach, each checked against what has been measured. Tap a dot to read its brief."
+  lede: "What the Swara Yoga texts and The Respiratory Codex teach, each checked against what has been measured. Tap a dot to read its brief."
   topics:
     body: "How the breath moves"
-    practice: "What you can do with it"
+    brain: "Breath and the brain"
+    ways: "Ways of breathing"
+    habits: "Daily habits"
     tradition: "What the text claims"
   questions:
     - { q: "Is the nasal cycle real?", key: nasal_cycle }
     - { q: "How do I switch sides?", key: side_lying }
+    - { q: "Does the nostril I use matter?", key: one_nostril }
     - { q: "Can the breath predict events?", key: omens }
 
 evidence:
@@ -79,7 +82,7 @@ evidence:
     note: "These uses come from the Shiva Svarodaya. They have not been tested. We record them as tradition, and the open record is one way to test them."
   side_lying:
     title: "Lying on one side opens the other nostril"
-    topic: body
+    topic: habits
     studied: "A review of studies on body position and nasal airflow."
     found: "Lying on one side tends to congest the lower nostril, so the upper one opens. Body position matters more than head position."
     consider: "It is a tendency, not a switch, and it takes a few minutes."
@@ -90,7 +93,7 @@ evidence:
       - { label: "Pendolino et al., Rhinology Online 2018 (review)", url: "https://www.rhinologyonline.org/Rhinology_online_issues/manuscript_16.pdf" }
   slow_breathing:
     title: "Slow breathing calms"
-    topic: practice
+    topic: ways
     studied: "A systematic review of studies of slow breathing, around six breaths a minute."
     found: "Slow breathing is linked with higher heart-rate variability and with feeling calmer."
     consider: "Most studies are small, so how big the effect is remains uncertain."
@@ -101,7 +104,7 @@ evidence:
       - { label: "Zaccaro et al., Frontiers in Human Neuroscience 2018 (systematic review)", url: "https://www.frontiersin.org/articles/10.3389/fnhum.2018.00353/full" }
   left_side_sleep:
     title: "Sleeping on the left side eases reflux"
-    topic: practice
+    topic: habits
     studied: "Night-time acid reflux and sleeping position in ten patients with reflux disease."
     found: "Lying on the right side was linked with more reflux than lying on the left."
     consider: "Ten patients, all with reflux disease. It may not apply to people without it."
@@ -119,6 +122,86 @@ evidence:
     matters: "Read these verses as history. If they leave you checking your body again and again, that worry is worth getting help with."
     grade: C
     note: "There is no evidence that the breath predicts outside events. A side that stays blocked has ordinary medical causes."
+  fingerprint:
+    title: "Your breath pattern is your own"
+    topic: body
+    studied: "Airflow through each nostril logged for up to 24 hours in 97 people, with a wearable device."
+    found: "People could be told apart by their nasal airflow pattern alone, with 96.8% accuracy, and the patterns held when retested."
+    consider: "One lab and one device. It shows that patterns are individual, not what any one pattern means."
+    matters: "The text asks you to watch your own breath every morning. Learning your own baseline makes more sense than following a fixed rule."
+    grade: S
+    note: "Nasal airflow patterns identified individuals with 96.8% accuracy in 97 people."
+    refs:
+      - { label: "Soroka et al., Current Biology 2025", url: "https://www.cell.com/current-biology/fulltext/S0960-9822(25)00583-4" }
+  one_nostril:
+    title: "Breathing through one nostril changes the brain"
+    topic: brain
+    studied: "Brain waves (EEG) in 30 people breathing through one nostril at a time, and an 8-day pilot of right- or left-nostril practice in 20 people."
+    found: "Brain-wave power changed during one-nostril breathing, and the pattern depended on whether that nostril was the naturally open one at the time. In the pilot, right-nostril practice brought more relaxation and left-nostril practice less mind wandering."
+    consider: "Small studies, and earlier work disagrees on which side does what. The pilot runs against the usual reading that the right side heats and the left side cools."
+    matters: "Which nostril you use may matter, but not in the simple way the lists suggest, and whether that side was already open matters too."
+    grade: S
+    note: "One-nostril breathing changes brain activity, but which side does what is not settled."
+    refs:
+      - { label: "Niazi et al., Scientific Reports 2022", url: "https://doi.org/10.1038/s41598-021-04461-8" }
+      - { label: "Vanutelli et al., Brain Sciences 2024 (pilot)", url: "https://doi.org/10.3390/brainsci14040302" }
+  phase_action:
+    title: "The breath's phase readies the brain to act"
+    topic: brain
+    studied: "Brain recordings while people moved whenever they chose to (2020), then a reanalysis of that data with a new dataset (2026)."
+    found: "People started voluntary movements more often while breathing out. The first study also tied the brain's build-up before a movement to the breathing phase, but the reanalysis showed that link was a statistical artefact."
+    consider: "The timing of actions on the out-breath rests on one study. The brain-signal link did not hold up."
+    matters: "Verses 246 to 249 tie asking and acting to the in-breath. Treat any rule about the right phase to act as open."
+    grade: C
+    note: "A reported link between breathing phase and the brain readying to act did not survive reanalysis."
+    refs:
+      - { label: "Park et al., Nature Communications 2020", url: "https://doi.org/10.1038/s41467-019-13967-9" }
+      - { label: "Jeay-Bizot et al., PLOS Biology 2026 (reanalysis)", url: "https://doi.org/10.1371/journal.pbio.3003982" }
+  nose_route:
+    title: "Breathe through the nose, not the mouth"
+    topic: ways
+    studied: "20 young adults breathed only through the nose or only through the mouth, five minutes each, in random order."
+    found: "Nose breathing gave lower mean and diastolic blood pressure and a larger parasympathetic share of heart-rate variability. Systolic pressure and heart rate did not change."
+    consider: "One small study of immediate effects, in healthy 18-year-olds."
+    matters: "The text's preference for the nose has a measurable everyday side, though a small one."
+    grade: S
+    note: "Nose breathing lowered diastolic blood pressure slightly compared with mouth breathing, in 20 young adults."
+    refs:
+      - { label: "Watso et al., Am J Physiol 2023", url: "https://doi.org/10.1152/ajpregu.00148.2023" }
+  humming:
+    title: "Humming raises nitric oxide in the nose"
+    topic: ways
+    studied: "Nitric oxide in the nose measured during humming and during quiet breathing out, in 10 healthy people, with a model of the nose and sinuses."
+    found: "Nitric oxide rose 15-fold while humming, because the vibrating air swaps gas between the sinuses and the nose much faster. A follow-up study from the same group confirmed the large rise."
+    consider: "The measurement is solid, but no study here tested whether humming practice, such as bhramari, improves health."
+    matters: "Humming breath does something real and measurable in the nose. Whether that helps you is still open."
+    grade: E
+    note: "Humming raised nasal nitric oxide 15-fold in 10 healthy people."
+    refs:
+      - { label: "Weitzberg & Lundberg, Am J Respir Crit Care Med 2002", url: "https://doi.org/10.1164/rccm.200202-138bc" }
+  mantra_pace:
+    title: "Chanting a mantra slows the breath"
+    topic: ways
+    studied: "Breathing, heart rhythm and blood pressure in 23 healthy adults reciting the rosary in Latin or a yoga mantra."
+    found: "Both slowed breathing to almost exactly six breaths a minute, and both raised heart-rate variability and baroreflex sensitivity."
+    consider: "One small study of immediate effects. The effect seems to come from the pace the words set, not their meaning."
+    matters: "Mantra practice may calm partly by pacing the breath at the rate slow-breathing studies use."
+    grade: S
+    note: "Reciting a mantra or the rosary slowed breathing to about six a minute in 23 adults."
+    refs:
+      - { label: "Bernardi et al., BMJ 2001", url: "https://doi.org/10.1136/bmj.323.7327.1446" }
+  exhale_longer:
+    title: "A longer out-breath relaxes more"
+    topic: ways
+    studied: "30 people breathed at 6 or 12 breaths a minute with short or long out-breaths. Two later studies, of 26 and 16 people, compared equal breaths with a twice-as-long out-breath at six a minute."
+    found: "A longer out-breath felt more relaxing. Its effect on heart-rate variability was mixed: one measure rose only at the slower pace, and the later studies found no difference."
+    consider: "How it feels and what the heart measures disagree, and earlier studies disagree with each other too."
+    matters: "Lengthen the out-breath if it feels calmer. Slowing the breath overall is the better-supported part."
+    grade: S
+    note: "A longer out-breath feels calmer, but its effect on heart-rate variability is inconsistent."
+    refs:
+      - { label: "Van Diest et al., Appl Psychophysiol Biofeedback 2014", url: "https://doi.org/10.1007/s10484-014-9253-x" }
+      - { label: "Meehan & Shaffer, Appl Psychophysiol Biofeedback 2024", url: "https://doi.org/10.1007/s10484-024-09637-2" }
 
 chapters:
   - Welcome
