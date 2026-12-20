@@ -15,8 +15,8 @@
 # grade: E established · V converging · P preliminary · H hypothesis requiring testing ·
 #        C contradictory or unresolved
 
-version: "4.3"
-updated: "2026-12-12"
+version: "4.4"
+updated: "2026-12-19"
 
 scale:
   - { key: E, name: "Established", note: "Replicated across methods and groups; textbook physiology or anatomy." }
@@ -122,6 +122,10 @@ refs:
     label: "Kosik-Rose et al. 2026, Cycle-by-cycle respiration waveforms are coupled with the shape of neural oscillations, stereo-EEG in 16 people with epilepsy during resting nasal breathing (Journal of Neuroscience)"
     url: "https://doi.org/10.1523/JNEUROSCI.0731-26.2026"
     date: "2026-09-23"
+  antico2026:
+    label: "Antico, Crocker et al. (Brewer lab) 2026, mindful noting practice and posterior cingulate activity after worry, preregistered fMRI in 121 people: 77 highly anxious, 25 low-anxiety, 19 experienced meditators (Social Cognitive and Affective Neuroscience)"
+    url: "https://doi.org/10.1093/scan/nsag096"
+    date: "2026-12-08"
 
 records:
   - id: breath-rhythm-global
@@ -245,18 +249,19 @@ records:
 
   - id: dmn-quieting
     title: "Does meditation quiet the default mode network?"
-    claim: "Often stated as fact. Early small studies found less activity in default mode hubs (medial prefrontal and posterior cingulate) in experienced meditators, and a 2016 meta-analysis found posterior cingulate deactivation in focused attention. But the 2026 whole-brain meta-analysis of 34 studies found no consistent deactivation anywhere."
+    claim: "Often stated as fact. Early small studies found less activity in default mode hubs (medial prefrontal and posterior cingulate) in experienced meditators, and a 2016 meta-analysis found posterior cingulate deactivation in focused attention. But the 2026 whole-brain meta-analysis of 34 studies found no consistent deactivation anywhere. A 2026 preregistered fMRI study adds a narrower result: after worrying, 30 seconds of mindful noting was followed by lower posterior cingulate activity than during the worry and than at baseline, most clearly in experienced meditators. That shows the hub can quiet in a specific moment, not that meditation in general deactivates it."
     regions: [1, 2]
     condition: meditation
     timescale: state
     meditation: "yes"
-    method: "fMRI studies and meta-analyses"
+    method: "fMRI studies and meta-analyses; a preregistered region-of-interest fMRI study of noting after worry (121 people)"
     grade: C
-    refs: [brewer2011, fox2016, baten2026]
+    refs: [brewer2011, fox2016, baten2026, antico2026]
     open_question: "Did the variety of control tasks hide a real deactivation, or was the earlier finding partly publication bias?"
     history:
       - { version: "1.0", date: "2026-11-05", change: "Shown as Preliminary for the medial prefrontal and posterior cingulate (Brewer 2011)." }
       - { version: "4.0", date: "2026-11-24", change: "Downgraded to Contradictory or unresolved: the largest whole-brain meta-analysis so far found no consistent deactivation." }
+      - { version: "4.4", date: "2026-12-19", change: "Added Antico et al. 2026 (Social Cognitive and Affective Neuroscience): in 121 people, posterior cingulate activity was higher during worry in highly anxious people than in meditators, and fell during a 30-second noting period after worry in all groups, most in the 19 experienced meditators. The analysis was preregistered but limited to the posterior cingulate, compared noting with worry and baseline rather than with another kind of rest, had only 19 meditators, and comes from the lab behind Brewer 2011, so it is not independent. It supports a moment-specific quieting of one hub, not a general deactivation, and does not answer the whole-brain meta-analysis, so the grade stays Contradictory or unresolved." }
 
   - id: wander-notice-return
     title: "Mind wandering, noticing, returning"
@@ -363,6 +368,10 @@ transitions:
     unknown: "How much practice, of what kind, is needed before a state becomes a trait."
 
 changelog:
+  - version: "4.4"
+    date: "2026-12-19"
+    changes:
+      - "Research watch: added Antico et al. 2026 (Social Cognitive and Affective Neuroscience) to 'Does meditation quiet the default mode network?'. No grade changes."
   - version: "4.3"
     date: "2026-12-12"
     changes:
