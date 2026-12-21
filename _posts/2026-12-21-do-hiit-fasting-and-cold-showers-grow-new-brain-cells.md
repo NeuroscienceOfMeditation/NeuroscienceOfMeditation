@@ -1,15 +1,17 @@
 ---
 title: "Do HIIT, Fasting and Cold Showers Grow New Brain Cells?"
 description: "A video doing the rounds says three short 'shocks' a day will grow new neurons. The idea underneath it is real. The jump to new human brain cells is not something anyone has measured."
+date: 2026-12-21 07:53:27 +0530
 pillar: Claim check
 cover: wave
+image: /img/og-hiit-fasting-cold-brain-cells.jpg
 sources: 15
 takeaway: "Hard exercise has good human evidence for raising BDNF and keeping the hippocampus larger; fasting's brain benefits are mostly shown in rodents; cold showers have no human brain evidence at all — and none of the three has been shown to grow new neurons in a living person."
 permalink: /do-hiit-fasting-and-cold-showers-grow-new-brain-cells.html
 keywords: [does hiit grow new brain cells, does fasting increase bdnf, cold shower brain benefits, adult neurogenesis humans debate, bdnf exercise meta-analysis, intermittent fasting brain evidence, cold exposure dopamine noradrenaline, hormesis brain, can you grow new neurons as an adult, exercise hippocampus volume]
 ---
 
-A video has been sent to me more than once this month. In it, the speaker recommends three daily "shockers" to grow new brain cells: a session of high-intensity interval training, an 18-hour fast, and a quick blast of cold at the end of a hot shower.
+A short video has been going round. In it, the speaker recommends three daily "shockers" to grow new brain cells: a session of high-intensity interval training, an 18-hour fast, and a quick blast of cold at the end of a hot shower.
 
 My short answer is that the intuition underneath it is real, and the claim on top of it is not supported. These are not the same thing, and the gap between them is the whole story. So I went through the research on each of the three.
 
