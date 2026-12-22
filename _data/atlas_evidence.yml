@@ -12,6 +12,9 @@
 #   timescale: state (during the practice, acute) | trait (lasting change, long-term)
 #   meditation: yes | partly | no   (was meditation itself studied?)
 # regions: ids from _data/brain_atlas.yml. not_on_map: reported areas the 3D map does not have.
+# refs may carry a `brief` (shown as a four-part card under the source link):
+#   studied / found / consider / matters, one or two plain sentences each, written only from
+#   what the paper reports. `design` is a short line such as "Intracranial EEG · 9 people".
 # grade: E established · V converging · P preliminary · H hypothesis requiring testing ·
 #        C contradictory or unresolved
 
@@ -46,6 +49,12 @@ refs:
     label: "Mowla et al. 2026, human forebrain synchronisation and entrainment to breathing in wakefulness, sleep and mechanical ventilation, intracranial recordings in 9 people (Nature Communications)"
     url: "https://doi.org/10.1038/s41467-026-73828-0"
     date: "2026-05-28"
+    design: "Intracranial EEG · 9 people"
+    brief:
+      studied: "Brain activity recorded from electrodes inside the brain in 9 people with epilepsy, while awake, asleep and on a ventilator."
+      found: "Sites in the insula, body-sensing cortex, anterior cingulate and amygdala synchronised with breathing while awake. In sleep the synchrony shifted towards the amygdala and hippocampus. When a ventilator set the rhythm, brain activity followed it."
+      consider: "Nine people, with electrodes placed for epilepsy care, so coverage is patchy and the brains are not typical. No meditation was studied."
+      matters: "The ventilator test suggests breathing can drive brain rhythms, not only accompany them."
   herrero2018:
     label: "Herrero et al. 2018, Breathing above the brain stem: volitional control and attentional modulation in humans, intracranial recordings (Journal of Neurophysiology)"
     url: "https://doi.org/10.1152/jn.00551.2017"
@@ -102,6 +111,12 @@ refs:
     label: "Kral et al. 2022, two randomised trials of MBSR, 218 adults (Science Advances)"
     url: "https://doi.org/10.1126/sciadv.abk3316"
     date: "2022"
+    design: "Two randomised trials · 218 adults"
+    brief:
+      studied: "Brain structure before and after an 8-week MBSR course, compared with control groups, in two randomised trials."
+      found: "No structural brain change was found from the course."
+      consider: "Eight weeks is short. The result does not rule out change after much longer practice."
+      matters: "Some earlier reports of brain growth after short courses may not hold up in larger, randomised designs."
   valk2017:
     label: "Valk et al. 2017, the ReSource Project, over 300 adults (Science Advances)"
     url: "https://doi.org/10.1126/sciadv.1700489"
@@ -114,18 +129,42 @@ refs:
     label: "Hathaway & Coleman 2026, Respiratory phase orchestrates human olfactory cortical dynamics, scalp EEG in 17 healthy adults during natural breathing (PNAS)"
     url: "https://doi.org/10.1073/pnas.2619920123"
     date: "2026-11-06"
+    design: "Scalp EEG · 17 adults"
+    brief:
+      studied: "Brain responses to smells timed to different points in the breath, in 17 healthy adults breathing normally."
+      found: "Responses were better described by where they fell in the breathing cycle than by clock time. Theta rose during inhalation and alpha–beta fell during exhalation."
+      consider: "A small sample, smell only, and no meditation."
+      matters: "A second, independent method showing that the brain takes in the senses differently across the breath."
   callara2026:
     label: "Callara et al. 2026, central and autonomic signatures of concentrative and analytical meditation, EEG, ECG, skin conductance and respiration in 35 Tibetan monks (Scientific Reports)"
     url: "https://doi.org/10.1038/s41598-026-65426-3"
     date: "2026-08-29"
+    design: "EEG, ECG, skin conductance, respiration · 35 monks"
+    brief:
+      studied: "Brain, heart, sweat-gland and breathing signals in 35 Tibetan monks across a 45-minute session of concentrative and analytical meditation."
+      found: "Heart-rate variability rose (a calming, parasympathetic sign) while skin conductance rose steadily (an arousing, sympathetic sign), and breathing slowed."
+      consider: "One group, no non-meditating controls, and the practices were always done in the same order."
+      matters: "Meditation is not simply \"relaxation\": both branches of the nervous system can be active together."
   kosikrose2026:
     label: "Kosik-Rose et al. 2026, Cycle-by-cycle respiration waveforms are coupled with the shape of neural oscillations, stereo-EEG in 16 people with epilepsy during resting nasal breathing (Journal of Neuroscience)"
     url: "https://doi.org/10.1523/JNEUROSCI.0731-26.2026"
     date: "2026-09-23"
+    design: "Stereo-EEG · 16 people"
+    brief:
+      studied: "Breath-by-breath recordings of airflow and deep-brain activity in 16 people with epilepsy, breathing normally through the nose at rest."
+      found: "The shape of each breath (how long the inhale rose and the exhale fell) was mirrored in the shape of the slow brain wave at a few sites, including the insula, orbitofrontal cortex, hippocampus and thalamus."
+      consider: "Only 18 of about 1,450 airflow channels, from 7 people, passed all checks. The chest-belt analysis was inconclusive, and some patients may overlap with Mowla 2026. No meditation was studied."
+      matters: "Breathing rate alone may miss part of how a breath relates to the brain; the shape of the breath matters too."
   antico2026:
     label: "Antico, Crocker et al. (Brewer lab) 2026, mindful noting practice and posterior cingulate activity after worry, preregistered fMRI in 121 people: 77 highly anxious, 25 low-anxiety, 19 experienced meditators (Social Cognitive and Affective Neuroscience)"
     url: "https://doi.org/10.1093/scan/nsag096"
     date: "2026-12-08"
+    design: "Preregistered fMRI · 121 people"
+    brief:
+      studied: "Posterior cingulate activity during worry and then during 30 seconds of mindful noting, in 77 highly anxious people, 25 low-anxiety people and 19 experienced meditators."
+      found: "Posterior cingulate activity was higher during worry in highly anxious people than in meditators, and fell during noting in all groups, most in the meditators."
+      consider: "Only the posterior cingulate was analysed, noting was compared with worry and baseline rather than another kind of rest, there were only 19 meditators, and it comes from the lab behind Brewer 2011."
+      matters: "A default mode hub can quiet in a specific moment, which is narrower than \"meditation deactivates the default mode network\"."
 
 records:
   - id: breath-rhythm-global
