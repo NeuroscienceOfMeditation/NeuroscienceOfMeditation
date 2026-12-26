@@ -18,8 +18,8 @@
 # grade: E established · V converging · P preliminary · H hypothesis requiring testing ·
 #        C contradictory or unresolved
 
-version: "4.4"
-updated: "2026-12-19"
+version: "4.5"
+updated: "2026-12-26"
 
 scale:
   - { key: E, name: "Established", note: "Replicated across methods and groups; textbook physiology or anatomy." }
@@ -165,6 +165,46 @@ refs:
       found: "Posterior cingulate activity was higher during worry in highly anxious people than in meditators, and fell during noting in all groups, most in the meditators."
       consider: "Only the posterior cingulate was analysed, noting was compared with worry and baseline rather than another kind of rest, there were only 19 meditators, and it comes from the lab behind Brewer 2011."
       matters: "A default mode hub can quiet in a specific moment, which is narrower than \"meditation deactivates the default mode network\"."
+  cooper2026:
+    label: "Cooper, Girn, Razak, Benea, Fox & Lifshitz 2026, Does training change the structure of the human brain?, systematic review of 105 before-and-after MRI studies, 54 of them pooled (Cortex)"
+    url: "https://doi.org/10.1016/j.cortex.2026.11.019"
+    date: "2026-12-06"
+    design: "Meta-analysis · 54 training studies pooled"
+    brief:
+      studied: "Whether training of any kind changes grey matter in healthy adults: 105 studies that scanned people before and after training were reviewed, and 54 were pooled."
+      found: "Across all types of training together, no brain area changed consistently. Cognitive training alone pointed to one area near the hippocampus, and movement training to one area in the left sensorimotor cortex."
+      consider: "This is about training in general, not meditation. The authors say each narrower type of training had too few studies to pool reliably, and that methods varied a lot."
+      matters: "\"Training rewires the brain\" is less settled than it sounds, so claims that meditation reshapes the brain need especially careful evidence."
+  assi2026:
+    label: "Assi et al. 2026, Insular routing to orbitofrontal cortex enables breathing awareness, intracranial recordings in 8 people with epilepsy (Science Advances)"
+    url: "https://doi.org/10.1126/sciadv.aeb3326"
+    date: "2026-07-29"
+    design: "Intracranial EEG · 8 people"
+    brief:
+      studied: "Brain activity recorded from electrodes inside the brain in 8 people with epilepsy, while single in-breaths were made slightly harder and they reported whether they noticed."
+      found: "The front of the insula responded early, and more strongly when the change was noticed than when the same change was missed. Stronger signalling from there to the orbitofrontal cortex went with better detection."
+      consider: "Eight people, with electrodes placed for epilepsy care. They breathed in time with a visual cue, through a mouthpiece with the nose closed. No meditation was studied."
+      matters: "It separates noticing a breath from simply breathing, which is close to what breath meditation asks for."
+  geisler2026:
+    label: "Geisler et al. 2026, Behavioral and neural responses to unexpected changes in inspiratory load, fMRI in 30 healthy people (NeuroImage)"
+    url: "https://doi.org/10.1016/j.neuroimage.2026.122405"
+    date: "2026-12-18"
+    design: "fMRI · 30 people"
+    brief:
+      studied: "Brain activity in 30 healthy people when breathing in became unexpectedly harder or easier."
+      found: "The anterior cingulate, right anterior insula, left amygdala and brainstem responded most to the first surprises, and less as the change was repeated."
+      consider: "One small study. Links between how fast people adjusted and how much their brain response fell did not survive statistical correction. No meditation was studied."
+      matters: "It suggests the brain keeps a running expectation of the next breath and updates it when the breath surprises it."
+  duda2026:
+    label: "Duda, Clarke & Barry 2026, neural oscillations and sympathetic arousal during mindfulness meditation, EEG and skin conductance in 42 beginners (Psychophysiology)"
+    url: "https://doi.org/10.1111/psyp.70425"
+    date: "2026-10-01"
+    design: "EEG, skin conductance · 42 beginners"
+    brief:
+      studied: "Brain waves and skin conductance (a sign of sympathetic arousal) in 42 beginners at rest with eyes closed and then during a 15-minute breath-focused meditation."
+      found: "Skin conductance did not differ overall between rest and meditation, with a tentative dip and later rise during the practice. Theta brain waves were stronger in meditation than at rest."
+      consider: "Rest always came first, there was no other comparison activity, and only 8 silent minutes were analysed. The dip and rise was an exploratory result, and heart-rate variability was not reported."
+      matters: "Even for beginners, a short breath meditation did not simply switch the arousal system down."
 
 records:
   - id: breath-rhythm-global
@@ -210,6 +250,20 @@ records:
     open_question: "Do trained meditators show a stronger or different shift, and does it track how well they stay with the breath?"
     history:
       - { version: "4.0", date: "2026-11-24", change: "Added. This is the closest direct evidence for what breath-focused meditation does in the brain, but it comes from a task, not from trained meditators." }
+
+  - id: noticing-the-breath
+    title: "Noticing a change in the breath involves the insula"
+    claim: "When a breath was made slightly harder, the anterior insula responded early, and more strongly when people noticed the change than when they missed the same change; stronger signalling from the insula to the orbitofrontal cortex went with better detection. In a separate fMRI study, unexpected changes in breathing effort first engaged the anterior cingulate, right anterior insula, left amygdala and brainstem, and the response faded as the change was repeated, as if the brain were updating what it expected from the next breath."
+    regions: [3, 6, 4, 7, 10, 15]
+    condition: controlled_breathing
+    timescale: state
+    meditation: "no"
+    method: "Intracranial EEG in 8 people with epilepsy; fMRI in 30 healthy people. Both changed how hard it was to breathe in, without warning"
+    grade: P
+    refs: [assi2026, geisler2026]
+    open_question: "Does breath meditation make people better at noticing small changes in the breath, and does this insula response change with practice?"
+    history:
+      - { version: "4.5", date: "2026-12-26", change: "Added. The atlas covered brain areas following the breath, but not what happens when a person notices it. Two independent studies with different methods both point to the anterior insula, but they are small, used an artificial breathing load and did not study meditation, so the grade is Preliminary." }
 
   - id: voluntary-breathing
     title: "Breathing on purpose recruits a frontal network"
@@ -323,28 +377,30 @@ records:
     condition: meditation
     timescale: state
     meditation: "yes"
-    method: "Review of physiological studies; EEG, heart-rate variability, skin conductance and respiration in 35 expert meditators; open heart-rate data"
+    method: "Review of physiological studies; EEG, heart-rate variability, skin conductance and respiration in 35 expert meditators; EEG and skin conductance in 42 beginners; open heart-rate data"
     grade: P
-    refs: [ansreview2025, callara2026, peng1999]
+    refs: [ansreview2025, callara2026, duda2026, peng1999]
     open_question: "Which features of a practice (breathing rate, effort, posture, attention) push the system which way?"
     history:
       - { version: "4.0", date: "2026-11-24", change: "Added. The review is still a preprint, so the grade stays Preliminary until it is peer-reviewed." }
       - { version: "4.2", date: "2026-12-05", change: "Added Callara et al. 2026 (Scientific Reports), the first peer-reviewed study behind this record: in 35 Tibetan monks, heart-rate variability rose (a parasympathetic sign) while skin conductance rose steadily (a sympathetic sign) across a 45-minute session, and breathing slowed. One group, no non-meditating controls and a fixed order of practices, so the grade stays Preliminary." }
+      - { version: "4.5", date: "2026-12-26", change: "Added Duda, Clarke & Barry 2026 (Psychophysiology): in 42 beginners, skin conductance did not differ overall between eyes-closed rest and a breath-focused meditation, so sympathetic arousal did not simply fall. This differs from the steady rise seen in the 35 monks. Rest always came first and there was no other comparison activity, so the grade stays Preliminary." }
 
   - id: state-vs-trait
     title: "Passing states versus lasting change"
-    claim: "Brain changes during a session are one thing; lasting structural change is another. Cross-sectional studies find differences in long-term meditators, and a 9-month training programme reported module-specific thickening, but two randomised trials of an 8-week course (218 adults) found no structural change."
+    claim: "Brain changes during a session are one thing; lasting structural change is another. Cross-sectional studies find differences in long-term meditators, and a 9-month training programme reported module-specific thickening, but two randomised trials of an 8-week course (218 adults) found no structural change. The question is wider than meditation: a 2026 meta-analysis that pooled 54 before-and-after studies of all kinds of training found no brain area that changed consistently across them."
     regions: [3, 9, 10, 5]
     condition: meditation
     timescale: trait
     meditation: "yes"
-    method: "Structural MRI: cross-sectional studies, a 9-month training study, randomised trials"
+    method: "Structural MRI: cross-sectional studies, a 9-month training study, randomised trials; a meta-analysis of training studies in general"
     grade: C
-    refs: [fox2014, valk2017, kral2022]
+    refs: [fox2014, valk2017, kral2022, cooper2026]
     open_question: "Does lasting change need far more practice than 8 weeks, or were earlier positive results partly bias?"
     history:
       - { version: "1.0", date: "2026-11-05", change: "Shown on the overview as 'Contested'." }
       - { version: "4.0", date: "2026-11-24", change: "Made its own record so that every finding in the atlas is marked as a state (during practice) or a trait (lasting)." }
+      - { version: "4.5", date: "2026-12-26", change: "Added Cooper et al. 2026 (Cortex): a review of 105 before-and-after MRI studies of training in healthy adults, 54 of them pooled. Across all training types no area changed consistently; cognitive training alone showed one cluster in the parahippocampal gyrus and movement training one in the left sensorimotor cortex. Every narrower type of training had too few studies to pool reliably, so it gives no dependable answer about meditation itself, and it shares an author with Fox 2014. It is a reason for caution about training-related brain change in general, not a test of meditation, so the grade stays Contradictory or unresolved." }
 
   - id: alternate-nostril
     title: "Alternate nostril breathing and the brain"
@@ -407,6 +463,11 @@ transitions:
     unknown: "How much practice, of what kind, is needed before a state becomes a trait."
 
 changelog:
+  - version: "4.5"
+    date: "2026-12-26"
+    changes:
+      - "Research watch: new Preliminary record 'Noticing a change in the breath involves the insula' (Assi et al. 2026, Science Advances; Geisler et al. 2026, NeuroImage)."
+      - "Research watch: added Cooper et al. 2026 (Cortex) to 'Passing states versus lasting change' and Duda et al. 2026 (Psychophysiology) to 'Meditation is not simply parasympathetic'. No grade changes."
   - version: "4.4"
     date: "2026-12-19"
     changes:
