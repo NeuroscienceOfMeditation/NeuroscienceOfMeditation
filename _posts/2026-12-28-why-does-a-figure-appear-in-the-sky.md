@@ -1,6 +1,7 @@
 ---
 title: "Stare at Your Shadow, Then Look Up: Why a Figure Appears in the Sky"
 description: "The Śiva Svarodaya describes a practice in which a luminous form appears in the empty sky, and reads its colour as a forecast of illness or death. The form is real enough to see. I went through the research on where it comes from, and what its colour can tell you."
+date: 2026-12-28 15:05:39 +0530
 pillar: Swar Yoga
 cover: light
 image: /img/og-svarodaya.jpg
