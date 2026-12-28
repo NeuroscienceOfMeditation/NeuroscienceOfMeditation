@@ -1,0 +1,75 @@
+---
+title: "After You Sit: a two-minute depth check for your meditation"
+description: "Finished meditating? Answer eleven short questions, see how deep this sit went, and get one thing to try next time. Free, with a 14-day beginner's guide to download."
+image: /img/og-after-you-sit.jpg
+noindex: true
+sitemap: false
+---
+{% comment %}
+  The free gift sent by DM to people who comment on Instagram.
+  noindex + sitemap: false keep it out of Google, so people reach it through the DM.
+  Questions, results and tips: depth/depth.js. Look: depth/depth.css.
+  The PDF is made from tools/depth-guide/guide.html (see the README there).
+{% endcomment %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include head.html %}
+  <link rel="stylesheet" href="{{ '/depth/depth.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+{% include header.html %}
+
+<main id="main" class="dc">
+
+<section class="dc-top">
+  <div class="wrap">
+    <h1>How deep did you go?</h1>
+    <p class="lede">Do this right after you meditate. Eleven quick questions, about two minutes. You'll see how this sit went and get one thing to try next time.</p>
+    <p class="dc-get"><a class="btn n" href="{{ '/downloads/after-you-sit-guide.pdf' | relative_url }}" download>Download the free guide</a>
+      <span>PDF, 8 pages: a 10-minute practice, this check on paper and a 14-day log.</span></p>
+  </div>
+</section>
+
+<section class="dc-main" data-no-fab>
+  <div class="wrap">
+    <div class="dc-card" data-dc>
+      <noscript>This check needs JavaScript. The same questions are in the free guide above, on paper.</noscript>
+    </div>
+    <p class="dc-private">Your answers stay on this device. Nothing is sent to us.</p>
+    <div class="dc-log" data-dc-log hidden></div>
+  </div>
+</section>
+
+<section class="sec tight dc-about">
+  <div class="wrap">
+    <h2>What this can tell you, and what it can't</h2>
+    <div class="dc-cols">
+      <div>
+        <h3>Where it comes from</h3>
+        <p>In 2001 the psychologist Harald Piron built a questionnaire on depth with experienced meditators from several traditions. Its levels run from hindrances, through relaxation and concentration, to a wider openness and a quieter sense of self. We borrowed that order. The questions here are our own.</p>
+        <p>In a 2021 study, people new to meditation reported more hindrances than long-term meditators, who reported more of the last two levels.</p>
+        <p class="dc-src"><a href="https://doi.org/10.1093/nc/niab042" target="_blank" rel="noopener">Katyal &amp; Goldin 2021, Neuroscience of Consciousness</a></p>
+      </div>
+      <div>
+        <h3>How far to trust it</h3>
+        <p>Nobody has tested this check in a study. It can't tell you that you are advanced, or compare you with anyone else. Its use is to help you look closely at one sit, then compare it with your own other sits.</p>
+        <p>Deeper is not the same as better. A busy sit where you came back forty times is forty rounds of practice.</p>
+      </div>
+      <div>
+        <h3>When to stop</h3>
+        <p>Meditation is not always pleasant. In a US survey of 434 people who had tried it, about a third reported an unwanted effect, most often anxiety. If a practice leaves you frightened, unreal or unable to function, stop and talk to a doctor or mental health professional.</p>
+        <p class="dc-src"><a href="https://doi.org/10.1080/10503307.2021.1933646" target="_blank" rel="noopener">Goldberg et al. 2022, Psychotherapy Research</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+{% include footer.html %}
+<script src="{{ '/depth/depth.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+</body>
+</html>
