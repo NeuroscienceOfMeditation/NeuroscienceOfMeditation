@@ -1430,3 +1430,71 @@ footer p{font-size:13px;line-height:1.7;margin:0 0 18px;max-width:34ch}
   .swt-who{font-size:13px}.swt-side{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.swt{transition:opacity .2s linear;transform:none}}
+
+/* ============ Movement (with motion.js) ============
+   One slow breath is 10 seconds everywhere. All of it stops for visitors who
+   ask for reduced motion, and when the pause button is used (.mo-off). */
+.mo-host{position:relative;isolation:isolate}
+.mo-lines{position:absolute;z-index:-1;pointer-events:none}
+.mo-lines.is-side{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.mo-pause{position:absolute;top:12px;right:14px;z-index:3;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;opacity:.5;cursor:pointer;display:grid;place-items:center}
+.mo-pause:hover,.mo-pause:focus-visible{opacity:1}
+.mo-pause::before{content:"";width:9px;height:11px;border:solid currentColor;border-width:0 3px}
+.mo-off .mo-pause::before{width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;margin-left:2px}
+@media (prefers-reduced-motion:reduce){.mo-pause{display:none}}
+
+@media screen and (prefers-reduced-motion:no-preference){
+  .mo-wait{opacity:0}
+  .mo-off .mo-wait{opacity:1}
+  .mo-rise{animation:mo-rise .8s cubic-bezier(.2,.7,.2,1) backwards}
+
+  /* photos: a slow breath in and out */
+  .hero-image img{animation:mo-breathe 10s ease-in-out infinite}
+  .hero-image{animation:mo-halo 10s ease-in-out infinite}
+  .trip .ph>img,.path-card .ph>img,.artcover-photo img,.about-photo img{animation:mo-drift 16s ease-in-out infinite alternate}
+  .trip .ph:nth-child(2)>img,.post:nth-child(even) .artcover-photo img{animation-delay:-8s}
+  .about-photo{overflow:hidden}
+
+  /* cover drawings (_includes/cover.html) */
+  .artcover svg *{transform-box:view-box}
+  .artcover-breath path{stroke-dasharray:14 7;animation:mo-flow 2.4s linear infinite}
+  .artcover-breath circle{transform-box:fill-box;transform-origin:center;animation:mo-pulse 5s ease-in-out infinite}
+  .artcover-cycle path{transform-origin:50% 50%;animation:mo-trade 10s ease-in-out infinite}
+  .artcover-cycle path+path{animation-delay:-5s}
+  .artcover-wave path{animation:mo-sway 7s ease-in-out infinite alternate}
+  .artcover-wave path:nth-of-type(2){animation-duration:5s;animation-direction:alternate-reverse}
+  .artcover-ripple ellipse{transform-origin:160px 118px;animation:mo-ripple 5s ease-out infinite}
+  .artcover-ripple ellipse:nth-of-type(2){animation-delay:-1s}
+  .artcover-ripple ellipse:nth-of-type(3){animation-delay:-2s}
+  .artcover-ripple ellipse:nth-of-type(4){animation-delay:-3s}
+  .artcover-ripple ellipse:nth-of-type(5){animation-delay:-4s}
+  .artcover-light path{transform-origin:160px 74px;animation:mo-turn 40s linear infinite}
+  .artcover-light circle{transform-origin:160px 74px;animation:mo-pulse 10s ease-in-out infinite}
+  .artcover-light g line{transform-origin:160px 140px;animation:mo-shimmer 4s ease-in-out infinite alternate}
+  .artcover-light g line:nth-child(even){animation-delay:-2s}
+  .artcover-book g path{stroke-dasharray:60 6;animation:mo-flow-book 6s linear infinite}
+
+  /* magazine emblem and the chakra panel on Contact */
+  .cover .sig svg{animation:mo-breathe 10s ease-in-out infinite}
+  .ph-chakra .dots i{animation:mo-glow 5.6s ease-in-out infinite}
+  .ph-chakra .dots i:nth-child(7){animation-delay:0s}.ph-chakra .dots i:nth-child(6){animation-delay:.4s}
+  .ph-chakra .dots i:nth-child(5){animation-delay:.8s}.ph-chakra .dots i:nth-child(4){animation-delay:1.2s}
+  .ph-chakra .dots i:nth-child(3){animation-delay:1.6s}.ph-chakra .dots i:nth-child(2){animation-delay:2s}
+  .ph-chakra .dots i:nth-child(1){animation-delay:2.4s}
+
+  .mo-off main *{animation-play-state:paused!important}
+  .mo-off .mo-rise{animation:none!important}
+}
+@keyframes mo-rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes mo-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes mo-drift{from{transform:scale(1.01)}to{transform:scale(1.1)}}
+@keyframes mo-pulse{0%,100%{transform:scale(.88)}50%{transform:scale(1.18)}}
+@keyframes mo-flow{to{stroke-dashoffset:-42}}
+@keyframes mo-flow-book{to{stroke-dashoffset:-132}}
+@keyframes mo-trade{0%,100%{transform:scaleY(1.45)}50%{transform:scaleY(.35)}}
+@keyframes mo-sway{from{transform:translate(-7px,3px)}to{transform:translate(7px,-3px)}}
+@keyframes mo-ripple{from{transform:scale(.8);opacity:.2}35%{opacity:1}to{transform:scale(1.16);opacity:0}}
+@keyframes mo-turn{to{transform:rotate(360deg)}}
+@keyframes mo-shimmer{from{transform:scaleX(.7)}to{transform:scaleX(1.25)}}
+@keyframes mo-glow{0%,60%,100%{transform:scale(1);box-shadow:none}25%{transform:scale(1.4);box-shadow:0 0 22px 5px rgba(255,255,255,.55)}}
+@keyframes mo-halo{0%,100%{box-shadow:0 0 0 0 rgba(198,161,91,.5),0 0 0 0 rgba(198,161,91,.28)}50%{box-shadow:0 0 0 10px rgba(198,161,91,.4),0 0 0 24px rgba(198,161,91,.18)}}
