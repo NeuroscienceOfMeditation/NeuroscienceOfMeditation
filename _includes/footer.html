@@ -191,3 +191,5 @@
   });
 })();
 </script>
+{% comment %} Breath lines, rise-into-place cards and the pause button. Pages with their own movement assign motion = "off". {% endcomment %}
+{% unless motion == "off" %}<script src="{{ '/motion.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endunless %}
