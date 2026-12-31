@@ -2,8 +2,8 @@
    motion.js: gentle movement for every page that uses _includes/footer.html.
 
    1. Breath lines. Two bundles of lines, blue and orange, are drawn beside the
-      page heading (and in the dark green sections). They swell and settle six
-      times a minute, and each side takes a turn at being the larger one, like
+      page heading (and in the dark green sections). They swell and settle five
+      times a minute over a soft gold glow, and each side takes a turn at being the larger one, like
       the two nostrils. They stay out of the text: if there is free space
       beside the words they go there, otherwise in a thin strip underneath.
    2. Cards, article rows and headings rise into place as they are reached.
@@ -23,7 +23,7 @@
   root.classList.toggle('mo-off', off);
   function still() { return off || mq.matches; }
 
-  var BREATH = 10, TRADE = 48;            // seconds per breath; per change of side
+  var BREATH = 12, TRADE = 72;            // seconds per breath; per change of side
   var scenes = [], raf = 0, clock = 4, prev = 0;
 
   function Scene(host) {
@@ -59,7 +59,7 @@
     this.side = W > 760 && W - right > W * 0.24;
     var pTop = photo ? photo.getBoundingClientRect().top - box.top : H;
     var gap = pTop - bottom;                // free space under the words
-    var x = this.side ? right + 16 : 0, h = this.side ? Math.min(H, top) : Math.min(60, Math.min(gap, top - bottom) - 6);
+    var x = this.side ? right + 16 : 0, h = this.side ? Math.min(H, top) : Math.min(92, Math.min(gap, top - bottom) - 6);
     if (photo && this.side) h = Math.min(H, photo.offsetHeight + 150);
     this.cv.hidden = h < 24;
     if (this.cv.hidden) { this.w = 0; return; }
@@ -68,7 +68,7 @@
       (this.side ? 'top:0' : 'top:' + (bottom + (gap - h) / 2) + 'px');
     this.cv.classList.toggle('is-side', this.side);
     this.cy = photo && this.side ? pTop + photo.offsetHeight / 2 : h / 2;
-    this.amp = this.side ? Math.min(h * 0.36, photo ? 250 : 120) : h * 0.32;
+    this.amp = this.side ? Math.min(h * 0.46, photo ? 330 : 190) : h * 0.42;
     var d = Math.min(window.devicePixelRatio || 1, 2);
     this.cv.width = Math.round(this.w * d); this.cv.height = Math.round(h * d);
     this.d = d;
@@ -82,28 +82,39 @@
     g.clearRect(0, 0, w, h);
     var breath = 0.5 - 0.5 * Math.cos(t / BREATH * Math.PI * 2);       // 0 out, 1 in
     var lead = Math.sin(t / TRADE * Math.PI * 2);                      // which side is larger
-    var len = this.side ? Math.max(w * 0.95, 420) : 300;
+    var len = this.side ? Math.max(w * 1.25, 560) : 420;
+    // The glow: fades to nothing before the canvas edge, so it never shows a border.
+    var ry = Math.min(this.cy, h - this.cy), rx = Math.min(w / 2, ry * 1.7);
+    g.save();
+    g.translate(w / 2, this.cy); g.scale(rx / ry, 1);
+    var rad = ry * (0.62 + 0.38 * breath), glow = g.createRadialGradient(0, 0, 0, 0, 0, rad);
+    var a = (this.dark ? 0.2 : 0.34) * (0.45 + 0.55 * breath);
+    glow.addColorStop(0, 'rgba(214,170,90,' + a + ')');
+    glow.addColorStop(0.55, 'rgba(214,170,90,' + a * 0.45 + ')');
+    glow.addColorStop(1, 'rgba(214,170,90,0)');
+    g.fillStyle = glow; g.beginPath(); g.arc(0, 0, rad, 0, 7); g.fill();
+    g.restore();
     function y(x, i, dir, size) {
       var spread = 1 - i / n * 0.8;
       return self.cy + dir * self.amp * size * spread *
-        Math.sin(x / len * Math.PI * 2 - t * 0.42 + i * 0.13) * (0.8 + 0.2 * Math.sin(x / len * 3.1 + t * 0.17));
+        Math.sin(x / len * Math.PI * 2 - t * 0.24 + i * 0.13) * (0.88 + 0.12 * Math.sin(x / len * 3.1 + t * 0.1));
     }
-    [[1, this.dark ? '120,190,225' : '46,127,168', 1 + 0.35 * lead],
-     [-1, this.dark ? '240,150,120' : '228,116,79', 1 - 0.35 * lead]].forEach(function (b) {
-      var size = (0.42 + 0.4 * breath) * b[2];
+    [[1, this.dark ? '120,190,225' : '46,127,168', 1 + 0.2 * lead],
+     [-1, this.dark ? '240,150,120' : '228,116,79', 1 - 0.2 * lead]].forEach(function (b) {
+      var size = (0.24 + 0.58 * breath) * b[2];
       for (var i = 0; i < n; i++) {
-        g.strokeStyle = 'rgba(' + b[1] + ',' + (i ? 0.34 - i / n * 0.22 : 0.85) + ')';
-        g.lineWidth = i ? 1.1 : 2.2;
+        g.strokeStyle = 'rgba(' + b[1] + ',' + (i ? 0.46 - i / n * 0.28 : 0.95) + ')';
+        g.lineWidth = i ? 1.4 : (self.side ? 3.4 : 2.6);
         g.beginPath();
         for (var x = -4; x <= w + 8; x += 8) g.lineTo(x, y(x, i, b[0], size));
         g.stroke();
       }
       // Motes of air carried along the leading line.
       g.fillStyle = 'rgba(' + b[1] + ',.9)';
-      var count = self.side ? 5 : 3;
+      var count = self.side ? 3 : 2;
       for (var k = 0; k < count; k++) {
-        var mx = ((k / count + t * 0.022 + (b[0] > 0 ? 0 : 0.1)) % 1) * (w + 20) - 10;
-        g.beginPath(); g.arc(mx, y(mx, 0, b[0], size), self.side ? 4 : 2.6, 0, 7); g.fill();
+        var mx = ((k / count + t * 0.012 + (b[0] > 0 ? 0 : 0.17)) % 1) * (w + 20) - 10;
+        g.beginPath(); g.arc(mx, y(mx, 0, b[0], size), self.side ? 5.5 : 3.6, 0, 7); g.fill();
       }
     });
   };
@@ -182,7 +193,7 @@
     var i = 0;
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
-      rise.unobserve(e.target); show(e.target, Math.min(i++, 4) * 90);
+      rise.unobserve(e.target); show(e.target, Math.min(i++, 4) * 140);
     });
     // The tall top margin counts anything already scrolled past, e.g. by a jump link.
   }, { rootMargin: '100000px 0px -6% 0px' });
