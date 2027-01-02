@@ -18,8 +18,8 @@
 # grade: E established · V converging · P preliminary · H hypothesis requiring testing ·
 #        C contradictory or unresolved
 
-version: "4.5"
-updated: "2026-12-26"
+version: "4.6"
+updated: "2027-01-02"
 
 scale:
   - { key: E, name: "Established", note: "Replicated across methods and groups; textbook physiology or anatomy." }
@@ -205,6 +205,50 @@ refs:
       found: "Skin conductance did not differ overall between rest and meditation, with a tentative dip and later rise during the practice. Theta brain waves were stronger in meditation than at rest."
       consider: "Rest always came first, there was no other comparison activity, and only 8 silent minutes were analysed. The dip and rise was an exploratory result, and heart-rate variability was not reported."
       matters: "Even for beginners, a short breath meditation did not simply switch the arousal system down."
+  gerosa2026:
+    label: "Gerosa, Haggard, Villringer & Gaebler 2026, Cardio-respiratory rhythms shape when we act and how we experience the outcomes of our actions, preregistered, 46 healthy people (Cortex)"
+    url: "https://doi.org/10.1016/j.cortex.2026.12.006"
+    date: "2026-12-17"
+    design: "Preregistered behaviour, ECG, respiration · 46 people"
+    brief:
+      studied: "46 healthy people pressed a button when they chose and judged the timing of the press and of a tone that followed, while heartbeat and breathing were recorded."
+      found: "Presses clustered in the middle of the out-breath. When the tone fell on the in-breath, people judged it as modestly closer to their action. Judgements of the press itself did not change with the breath."
+      consider: "Timing judgements are only an indirect sign of feeling in control. Brain activity was not part of the reported results, and no meditation was studied."
+      matters: "The breath may be linked to when we act and, slightly, to how we link an action to its result."
+  park2020:
+    label: "Park et al. 2020, Breathing is coupled with voluntary action and the cortical readiness potential, EEG (Nature Communications)"
+    url: "https://doi.org/10.1038/s41467-019-13967-9"
+    date: "2020-02-06"
+    design: "EEG, respiration · 52 people in the self-paced tasks"
+    brief:
+      studied: "When people chose to press a button, and the slow brain signal that builds up before such a movement (the readiness potential)."
+      found: "People pressed more often while breathing out, but not when a signal told them to press. The readiness potential also seemed to change with the breath."
+      consider: "A 2026 re-analysis of these same data found that the brain result came from how the trials were grouped. The timing result held up. No meditation was studied."
+      matters: "It opened the question of whether breathing and the choice to move are linked."
+  shibata2026:
+    label: "Shibata & Ohira 2026, Respiratory and cardiac phase coupling with voluntary actions across motor tasks, 32 healthy people (Psychophysiology)"
+    url: "https://doi.org/10.1111/psyp.70264"
+    date: "2026-02-01"
+    design: "Behaviour, ECG, respiration · 32 people"
+    brief:
+      studied: "Whether finger presses, finger releases and elbow pushes and pulls, made at a self-chosen moment, line up with the breath or the heartbeat in 32 students."
+      found: "Across movements, people tended to act while breathing out. There was no solid evidence of a link with the heartbeat."
+      consider: "People differed noticeably from one another, and the timing of the task's own cues also played a part. No meditation was studied."
+      matters: "The out-breath tendency is not limited to one finger movement."
+  jeaybizot2026:
+    label: "Jeay-Bizot, Chishti, Maoz & Schurger 2026, No evidence for modulation of the readiness potential by respiratory phase during natural breathing, EEG re-analysis of 52 people plus 17 new (PLOS Biology)"
+    url: "https://doi.org/10.1371/journal.pbio.3003982"
+    date: "2026-09-02"
+    design: "EEG re-analysis · 52 people, plus 17 new"
+    brief:
+      studied: "Whether the breath really changes the readiness potential, using the 2020 data, 17 new people and simulated data."
+      found: "People again acted more often while breathing out. But once trials were grouped by the breath at the moment of movement, the link with the brain signal disappeared, with moderate evidence for no effect."
+      consider: "It covers natural breathing only, not breathing on purpose, and the new group was small. No meditation was studied."
+      matters: "The timing of action can follow the breath without the breath shaping this brain signal."
+  sandoval2026:
+    label: "Sandoval, Suh, Lee & Park 2026, Respiration-action coupling generalizes across distinct finger movement configurations, EEG (Biological Psychology)"
+    url: "https://doi.org/10.1016/j.biopsycho.2026.109387"
+    date: "2026-09-11"
 
 records:
   - id: breath-rhythm-global
@@ -294,6 +338,20 @@ records:
     history:
       - { version: "4.0", date: "2026-11-24", change: "Added." }
       - { version: "4.1", date: "2026-11-28", change: "Added Hathaway & Coleman 2026 (PNAS): a second, independent method (scalp EEG, 17 people, ordinary breathing) showing sensory responses organised by breathing phase. Small sample and smell only, no meditation, so the grade stays Preliminary." }
+
+  - id: acting-on-the-out-breath
+    title: "We tend to act on the out-breath"
+    claim: "When people choose for themselves when to move, they do so more often while breathing out. Several small studies report this, for finger and elbow movements, and it was not seen when a signal told people to move. What it means in the brain is disputed: a 2020 study reported that the readiness potential, a slow signal that builds before a chosen movement, changes with the breath, but a 2026 re-analysis of the same data plus new recordings found no such link once the timing of the movement was accounted for, while another 2026 study still reports one. In a preregistered study, a tone that followed a person's action was judged modestly closer to it when it fell on the in-breath."
+    regions: []
+    condition: spontaneous_breathing
+    timescale: state
+    meditation: "no"
+    method: "Self-paced movement tasks with breathing recorded (46, 32, 52 and 17 people in four of the studies); scalp EEG in three of the studies"
+    grade: P
+    refs: [gerosa2026, park2020, shibata2026, jeaybizot2026, sandoval2026]
+    open_question: "Does watching the breath, as in meditation, change when people choose to act, or how clearly they notice the urge to act?"
+    history:
+      - { version: "4.6", date: "2027-01-02", change: "Added, prompted by Gerosa et al. 2026 (Cortex), a preregistered study of 46 people. The out-breath timing has been found by more than one group, but the studies are small laboratory tasks, the brain finding is disputed, and none studied meditation, so the grade is Preliminary. No brain area is marked because these studies do not locate the effect." }
 
   - id: brainstem-rhythm
     title: "The brainstem generates the automatic breath"
@@ -463,6 +521,10 @@ transitions:
     unknown: "How much practice, of what kind, is needed before a state becomes a trait."
 
 changelog:
+  - version: "4.6"
+    date: "2027-01-02"
+    changes:
+      - "Research watch: new Preliminary record 'We tend to act on the out-breath' (Gerosa et al. 2026, Cortex, with four earlier studies, including a PLOS Biology re-analysis that disputes the brain part). No grade changes."
   - version: "4.5"
     date: "2026-12-26"
     changes:
